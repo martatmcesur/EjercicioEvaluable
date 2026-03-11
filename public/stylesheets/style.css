@@ -1,0 +1,95 @@
+html, body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font: 14px "Lucida Grande", Helvetica, Arial, sans-serif;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1 0 auto;
+}
+
+footer.site-footer {
+  background-color: #0d6efd;
+  color: #ffffff;
+  text-align: center;
+  padding: 15px 0;
+  font-size: 0.9rem;
+}
+
+a {
+  color: #00B7FF;
+}
+
+.swal-monumento {
+  text-align: left;
+}
+
+.swal-monumento .swal2-title {
+  font-size: 1.6rem;
+  margin-bottom: 0.8rem;
+}
+
+.swal-monumento p {
+  margin-bottom: 0.6rem;
+}
+
+.swal-monumento .texto-descripcion {
+  text-align: justify;
+  line-height: 1.4;
+}
+
+.lista {
+  padding-left: 0;
+}
+
+#lista-puntos {
+  margin-bottom: 0;
+}
+
+#lista-puntos .list-group-item {
+  padding-top: 0.6rem;
+  padding-bottom: 0.6rem;
+  border-color: #dee2e6;
+}
+
+.btn-fav {
+  width: 30px;
+  height: 30px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  font-size: 0.9rem;
+  padding: 0;
+  background-color: #ffffff;
+  border: 1px solid #ced4da;
+  color: #6c757d;
+  box-shadow: none;
+}
+
+.btn-fav.btn-fav-activo {
+  background-color: #5a6772;
+  border-color: #5a6772;
+  color: #ffffff;
+}
+
+.btn-session {
+  background-color: #5a6772;
+  border-color: #5a6772;
+  color: #ffffff;
+  border-radius: 4px;
+  padding: 6px 18px;
+  font-weight: 500;
+}
+
+.btn-session:hover {
+  background-color: #434d56;
+  border-color: #434d56;
+  color: #ffffff;
+}

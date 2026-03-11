@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <title><%= titulo %></title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="/stylesheets/style.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <style>
+    #mapa { height: 80vh; }
+    .lista { max-height: 80vh; overflow-y: auto; }
+  </style>
+  
+  
+</head>
+<body>
+  <nav class="navbar navbar-dark bg-primary mb-3">
+    <div class="container-fluid">
+      <span class="navbar-brand">Monumentos de Málaga</span>
+      <button id="btn-logout" class="btn btn-sm btn-session d-none">Logout</button>
+      <button id="btn-login" class="btn btn-sm btn-session">Login</button>
+    </div>
+  </nav>
+
+  <main class="container-fluid">
+  <div class="row">
+    <section class="col-md-9">
+      <div id="mapa"></div>
+    </section>
+
+    <aside class="col-md-3 lista">
+      <ul class="list-group" id="lista-puntos">
+      </ul>
+    </aside>
+  </div>
+</main>
+
+  <footer class="site-footer">
+    Examen de Marta Trujillo - 2DAW - Málaga
+  </footer>
+
+
+  <div class="modal fade" id="modalLogin" tabindex="-1">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <form id="form-login">
+          <div class="modal-header">
+            <h5 class="modal-title">Iniciar sesión</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+          </div>
+          <div class="modal-body">
+            <div class="mb-2">
+              <label class="form-label">Usuario</label>
+              <input type="text" class="form-control" id="login-usuario" required />
+            </div>
+            <div class="mb-2">
+              <label class="form-label">Contraseña</label>
+              <input type="password" class="form-control" id="login-pass" required />
+            </div>
+            <small class="text-muted">Usuario: admin · Contraseña: 1234</small>
+          </div>
+          <div class="modal-footer">
+            <button type="submit" class="btn btn-primary">Entrar</button>
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/bootstrap.bundle.min.js"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="/javascripts/main.js"></script>
+</body>
+</html>
