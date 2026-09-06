@@ -7,39 +7,55 @@
   <link rel="stylesheet" href="/css/bootstrap.min.css" />
   <link rel="stylesheet" href="/stylesheets/style.css" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-  <style>
-    #mapa { height: 80vh; }
-    .lista { max-height: 80vh; overflow-y: auto; }
-  </style>
-  
-  
 </head>
 <body>
-  <nav class="navbar navbar-dark bg-primary mb-3">
+  <nav class="navbar navbar-dark bg-primary">
     <div class="container-fluid">
-      <span class="navbar-brand">Monumentos de Málaga</span>
-      <button id="btn-logout" class="btn btn-sm btn-session d-none">Logout</button>
-      <button id="btn-login" class="btn btn-sm btn-session">Login</button>
+      <span class="navbar-brand mb-0">Monumentos de Málaga</span>
+      <div class="d-flex align-items-center gap-2">
+        <span id="usuario-activo" class="navbar-text text-white d-none">Hola, admin</span>
+        <button id="btn-logout" class="btn btn-sm btn-session d-none" type="button">Logout</button>
+        <button id="btn-login" class="btn btn-sm btn-session" type="button">Login</button>
+      </div>
     </div>
   </nav>
 
-  <main class="container-fluid">
-  <div class="row">
-    <section class="col-md-9">
+  <main class="app-layout">
+    <section class="map-pane">
       <div id="mapa"></div>
+      <button id="btn-ver-todos" class="btn btn-light btn-sm map-float" type="button">Ver todos</button>
     </section>
 
-    <aside class="col-md-3 lista">
-      <ul class="list-group" id="lista-puntos">
-      </ul>
+    <aside class="lista-pane">
+      <div class="lista-toolbar">
+        <label class="visually-hidden" for="buscador">Buscar monumento</label>
+        <input type="search" id="buscador" class="form-control form-control-sm" placeholder="Buscar monumento o calle..." />
+
+        <div class="btn-group w-100" role="group" aria-label="Filtros">
+          <button type="button" class="btn btn-outline-primary btn-sm filtro-btn active" data-filtro="todos">Todos</button>
+          <button type="button" class="btn btn-outline-primary btn-sm filtro-btn" data-filtro="favoritos">Favoritos</button>
+          <button type="button" class="btn btn-outline-primary btn-sm filtro-btn" data-filtro="accesible">Accesibles</button>
+        </div>
+
+        <label class="visually-hidden" for="filtro-titularidad">Titularidad</label>
+        <select id="filtro-titularidad" class="form-select form-select-sm">
+          <option value="">Todas las titularidades</option>
+          <option value="MUNICIPAL">Municipal</option>
+          <option value="AUTONOMICA">Autonómica</option>
+          <option value="PRIVADA">Privada</option>
+        </select>
+
+        <p id="contador" class="contador mb-0">Cargando monumentos...</p>
+      </div>
+
+      <ul class="list-group" id="lista-puntos"></ul>
+      <p id="sin-resultados" class="sin-resultados d-none">No hay monumentos con esos filtros.</p>
     </aside>
-  </div>
-</main>
+  </main>
 
   <footer class="site-footer">
-    Examen de Marta Trujillo - 2DAW - Málaga
+    Marta Trujillo · 2º DAW · Monumentos de Málaga
   </footer>
-
 
   <div class="modal fade" id="modalLogin" tabindex="-1">
     <div class="modal-dialog">
@@ -51,11 +67,11 @@
           </div>
           <div class="modal-body">
             <div class="mb-2">
-              <label class="form-label">Usuario</label>
+              <label class="form-label" for="login-usuario">Usuario</label>
               <input type="text" class="form-control" id="login-usuario" required />
             </div>
             <div class="mb-2">
-              <label class="form-label">Contraseña</label>
+              <label class="form-label" for="login-pass">Contraseña</label>
               <input type="password" class="form-control" id="login-pass" required />
             </div>
             <small class="text-muted">Usuario: admin · Contraseña: 1234</small>
